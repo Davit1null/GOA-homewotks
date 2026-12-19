@@ -1,0 +1,46 @@
+{% extends "master.html" %}
+
+{% block title %}
+    global chat
+{% endblock  %}
+
+{% block body %}
+    <h1>global chat</h1>
+
+    <div id="messages">
+        {% for message in chat_messages %}
+            <p data-id="{{ message.id }}"><b>{{ message.user.username }}</b>: {{ message.text }}</p>
+        {% endfor %}
+    </div>
+
+    <form method="POST" id="chat-form">
+        {% csrf_token %}
+        {{ chat_form.as_p }}
+        <button type="submit">send</button>
+    </form>
+
+    <script>
+        // simple polling: every 3 seconds ask the server for messages newer than the last one we have
+        let lastId = {{ last_id }};
+        const box = document.getElementById('messages');
+
+        async function poll() {
+            try {
+                const response = await fetch("{% url 'chat_messages' %}?after=" + lastId, {credentials: 'same-origin'});
+                if (!response.ok) return;
+                const data = await response.json();
+                for (const m of data.messages) {
+                    if (box.querySelector('[data-id="' + m.id + '"]')) { lastId = Math.max(lastId, m.id); continue; }
+                    const p = document.createElement('p');
+                    p.dataset.id = m.id;
+                    const b = document.createElement('b');
+                    b.textContent = m.user;
+                    p.append(b, ': ' + m.text);  // textContent-style insertion, so message text can't inject HTML
+                    box.append(p);
+                    lastId = Math.max(lastId, m.id);
+                }
+            } catch (e) { /* ignore network hiccups, try again next tick */ }
+        }
+        setInterval(poll, 3000);
+    </script>
+{% endblock  %}

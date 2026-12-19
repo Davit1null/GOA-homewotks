@@ -1,0 +1,25 @@
+{% extends "master.html" %}
+
+{% block title %}
+    main products page
+{% endblock  %}
+
+{% block body %}
+    <h1>all products:</h1>
+    <ul>
+        {% for product in all_products %}
+            <li>
+                {% if product.image %}<img src="{{ product.image.url }}" alt="" width="60">{% endif %}
+                <a href="{% url 'product_detail' product.id %}">{{ product.title }} ({{ product.price }})</a>
+                by <a href="{% url 'user_info' product.user.id %}">{{ product.user.username }}</a>
+            </li>
+            <br>
+        {% empty %}
+            <li>no products yet</li>
+        {% endfor %}
+    </ul>
+
+    {% if user.is_authenticated %}
+        <a href="{% url 'add_product' %}"><button>add product</button></a>
+    {% endif %}
+{% endblock  %}

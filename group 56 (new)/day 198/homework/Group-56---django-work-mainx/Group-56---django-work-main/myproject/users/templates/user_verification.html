@@ -1,0 +1,22 @@
+{% extends "master.html" %}
+
+{% block title %}
+    user verification
+{% endblock  %}
+
+{% block body %}
+    <h1>verification</h1>
+    <p>we sent a 6 character code to your email</p>
+
+    {% if error %}<p>{{ error }}</p>{% endif %}
+
+    {% if restart %}
+        <a href="{% url 'add_user' %}">register again</a>
+    {% else %}
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="user_verification_input" autocomplete="off">
+            <button type="submit">submit</button>
+        </form>
+    {% endif %}
+{% endblock body %}

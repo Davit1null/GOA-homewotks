@@ -1,0 +1,29 @@
+{% extends "master.html" %}
+
+{% block title %}
+    user page
+{% endblock  %}
+
+{% block body %}
+    <h1>user info</h1>
+
+    {% if user_info.profile_picture %}
+        <img src="{{ user_info.profile_picture.url }}" alt="profile picture" width="150">
+    {% endif %}
+
+    <ul>
+        <li>username: {{ user_info.username }}{% if user_info.age %} ({{ user_info.age }}){% endif %}</li>
+        {% if user_info.first_name or user_info.last_name %}
+            <li>name: {{ user_info.first_name }} {{ user_info.last_name }}</li>
+        {% endif %}
+    </ul>
+
+    <h2>{{ user_info.username }}'s products</h2>
+    <ul>
+        {% for product in user_products %}
+            <li><a href="{% url 'product_detail' product.id %}">{{ product.title }} ({{ product.price }})</a></li>
+        {% empty %}
+            <li>no products yet</li>
+        {% endfor %}
+    </ul>
+{% endblock body %}

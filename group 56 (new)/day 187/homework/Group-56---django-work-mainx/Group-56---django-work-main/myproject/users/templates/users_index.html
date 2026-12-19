@@ -1,0 +1,12 @@
+{% extends "master.html" %}
+
+{% block title %}
+    main users  page
+{% endblock  %}
+
+{% block body %}
+    <h1>all users</h1>
+    {% for user in all_users %}
+        <a href="{% url 'user_info' user.id %}"><h3>{{ user }}{% if user.age %} ({{ user.age }}){% endif %}</h3></a>
+    {% endfor %}
+{% endblock  %}

@@ -1,0 +1,55 @@
+{% extends "master.html" %}
+
+{% block title %}
+    product details
+{% endblock  %}
+
+{% block body %}
+    <h1>product info</h1>
+    <h1>holder : <a href="{% url 'user_info' product_holder.id %}">{{ product_holder.username }}</a></h1>
+
+    {% if product_detail.image %}
+        <img src="{{ product_detail.image.url }}" alt="{{ product_detail.title }}" width="300">
+    {% endif %}
+
+    <ul>
+        <li>title: {{ product_detail.title }} $({{ product_detail.price }})</li>
+        <br>
+        <li>desc: {{ product_detail.desc }}</li>
+        <br>
+        <li>rating: {{ product_detail.rating }}</li>
+    </ul>
+
+    <p>likes: {{ likes_count }}</p>
+    {% if user.is_authenticated %}
+        <form method="POST" action="{% url 'like_product' product_detail.id %}">
+            {% csrf_token %}
+            <button type="submit">{% if liked %}unlike{% else %}like{% endif %}</button>
+        </form>
+    {% endif %}
+
+    {% if product_holder.id == user.id %}
+        <form method="POST" action="{% url 'delete_product' product_detail.id %}">
+            {% csrf_token %}
+            <button type="submit">delete</button>
+        </form>
+    {% endif %}
+
+    <h2>comments ({{ comments|length }})</h2>
+    {% for comment in comments %}
+        <p><b><a href="{% url 'user_info' comment.user.id %}">{{ comment.user.username }}</a></b>: {{ comment.text }}
+            <small>({{ comment.created_at|date:"Y-m-d H:i" }})</small></p>
+    {% empty %}
+        <p>no comments yet</p>
+    {% endfor %}
+
+    {% if user.is_authenticated %}
+        <form method="POST" action="{% url 'add_comment' product_detail.id %}">
+            {% csrf_token %}
+            {{ comment_form.as_p }}
+            <button type="submit">comment</button>
+        </form>
+    {% else %}
+        <p><a href="{% url 'user_login' %}?next={{ request.path }}">log in</a> to like or comment</p>
+    {% endif %}
+{% endblock  %}
