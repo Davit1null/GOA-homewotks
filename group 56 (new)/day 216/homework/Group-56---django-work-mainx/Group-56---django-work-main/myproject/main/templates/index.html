@@ -1,0 +1,20 @@
+{% extends "master.html" %}
+
+{% block title %}
+    main page
+{% endblock  %}
+
+{% block body %}
+    <h1>this is main page</h1>
+
+
+    <h2>reviews</h2>
+    {% for review in all_reviews %}
+        <h4>title: {{ review.title }}</h4>
+        <ul>
+            <li>review: {{ review.desc }}</li>
+            <li>rating : {{ review.rating }}/5</li>
+        </ul>
+        <br>
+    {% endfor %}
+{% endblock  %}

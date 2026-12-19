@@ -1,0 +1,18 @@
+{% extends "master.html" %}
+
+{% block title %}
+    services page
+{% endblock  %}
+
+{% block body %}
+    <h1>this is services page</h1>
+
+
+    <h2>add a review about our services</h2>
+    <form method="POST">
+        {% csrf_token %}
+        {{ review_form.as_p }}
+
+        <input type="submit">
+    </form>
+{% endblock  %}

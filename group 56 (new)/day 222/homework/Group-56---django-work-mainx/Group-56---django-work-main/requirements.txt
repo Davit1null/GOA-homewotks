@@ -1,0 +1,6 @@
+django
+psycopg[binary]
+djangorestframework
+django-cors-headers
+pillow
+python-decouple

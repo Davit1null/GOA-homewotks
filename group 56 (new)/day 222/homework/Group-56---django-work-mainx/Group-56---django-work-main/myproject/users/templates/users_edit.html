@@ -1,0 +1,15 @@
+{% extends "master.html" %}
+
+{% block title %}
+    edit page
+{% endblock  %}
+
+
+{% block body %}
+    <h1>edit user</h1>
+    <form method="POST" enctype="multipart/form-data"> <!-- multipart is required for file uploads -->
+        {% csrf_token %}
+        {{ profile_edit_form.as_p }}
+        <input type="submit">
+    </form>
+{% endblock  %}
